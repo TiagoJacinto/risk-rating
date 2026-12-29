@@ -1,4 +1,4 @@
-# risk-skills
+# risk-rating
 
 The skills in this repository rate risk for agents. All risk-rating logic lives in one place, and every other skill imports it from there.
 
@@ -12,7 +12,7 @@ choose-model also imports risk-rating, for its task need, its eligibility rules 
 ## Install
 
 ```bash
-npx skills add TiagoJacinto/risk-skills -g --skill risk-rating --skill pr-risk
+npx skills add TiagoJacinto/risk-rating -g --skill risk-rating --skill pr-risk
 ```
 
 A skill that imports risk-rating needs it installed in the same skills folder: risk-rating loads from `../../risk-rating/scripts/` relative to the importing file. Skills have no dependency mechanism, so each consumer imports `../../risk-rating/scripts/index.mjs` directly, as [pr-risk's assess.mjs](skills/pr-risk/src/assess.mjs) does. When risk-rating is missing, Node reports that path as not found: install it with the command above.
@@ -21,8 +21,8 @@ A skill that imports risk-rating needs it installed in the same skills folder: r
 
 | Where | How |
 | --- | --- |
-| Library | `bun add github:TiagoJacinto/risk-skills#v0.2.0`, then `import { worstFirst } from "risk-skills/risk-rating"` or `import { assess } from "risk-skills/pr-risk"` |
-| GitHub Action | `uses: TiagoJacinto/risk-skills@v0.2.0` in a `pull_request` workflow. It runs pr-risk and outputs `risk` and `merger` |
+| Library | `bun add github:TiagoJacinto/risk-rating#v0.2.0`, then `import { worstFirst } from "risk-skills/risk-rating"` or `import { assess } from "risk-skills/pr-risk"` |
+| GitHub Action | `uses: TiagoJacinto/risk-rating@v0.2.0` in a `pull_request` workflow. It runs pr-risk and outputs `risk` and `merger` |
 
 ## Change the shared core
 
