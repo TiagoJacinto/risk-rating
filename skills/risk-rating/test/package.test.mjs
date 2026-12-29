@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { execFileSync } from "node:child_process";
-import { readdirSync, readFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { fileURLToPath } from "node:url";
 import * as runtime from "../scripts/index.mjs";
@@ -8,12 +8,32 @@ import * as runtime from "../scripts/index.mjs";
 const path = (relative) => fileURLToPath(new URL(relative, import.meta.url));
 const read = (relative) => readFileSync(path(relative), "utf8");
 
-test("the npm package holds the licence, readme, manifest and scripts, nothing else", () => {
-  const out = execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: path(".."), encoding: "utf8", shell: process.platform === "win32" });
-  const packed = JSON.parse(out)[0].files.map((f) => f.path);
-  const scripts = readdirSync(path("../scripts")).map((name) => `scripts/${name}`);
+// Written out, not read from the folder: a new file is published only once it is added here.
+const PUBLISHED = [
+  "LICENSE",
+  "README.md",
+  "package.json",
+  "scripts/cli.mjs",
+  "scripts/conditions.mjs",
+  "scripts/index.d.mts",
+  "scripts/index.mjs",
+  "scripts/rubric.mjs",
+  "scripts/scales.mjs",
+  "scripts/worst-first.mjs",
+];
 
-  assert.deepEqual(packed.sort(), ["LICENSE", "README.md", "package.json", ...scripts].sort());
+test("the npm package holds exactly the listed files", () => {
+  const out = execFileSync("npm", ["pack", "--dry-run", "--json"], { cwd: path(".."), encoding: "utf8", shell: process.platform === "win32" });
+  // npm 12 prints an object keyed by package name; earlier versions print an array.
+  const [packed] = Object.values(JSON.parse(out));
+
+  assert.deepEqual(packed.files.map((f) => f.path).sort(), PUBLISHED);
+});
+
+test("the npm package runs nothing on install and depends on nothing", () => {
+  const manifest = JSON.parse(read("../package.json"));
+
+  assert.deepEqual(Object.keys(manifest).filter((k) => /scripts|dependencies|bin/i.test(k)), []);
 });
 
 test("the package's licence is the repository's", () => {
