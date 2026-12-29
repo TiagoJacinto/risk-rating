@@ -1,0 +1,53 @@
+# Publishes skills/risk-rating as @tiagojacinto/risk-rating. Run it by hand from main; a dry run is the default.
+# npm test checks the packed file list, so a file outside that list stops the release.
+name: Publish risk-rating
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Pack and check only, without publishing
+        type: boolean
+        default: true
+
+concurrency:
+  group: publish
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: npm test
+
+  publish:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm publish --access public --dry-run
+        working-directory: skills/risk-rating
+      - if: ${{ !inputs.dry-run }}
+        run: npm publish --access public --provenance
+        working-directory: skills/risk-rating
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

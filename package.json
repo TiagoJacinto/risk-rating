@@ -1,7 +1,8 @@
 {
   "name": "risk-skills",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "private": true,
+  "license": "MIT",
   "description": "Risk-rating skills for agents: the shared risk rubric and scoring (risk-rating), and pull request merge risk (pr-risk).",
   "type": "module",
   "exports": {
