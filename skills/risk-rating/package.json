@@ -1,0 +1,21 @@
+{
+  "name": "@tiagojacinto/risk-rating",
+  "version": "0.3.0",
+  "description": "Shared risk rubric, 0–10 rating scales, worst-first scoring and rules as data.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TiagoJacinto/risk-rating.git",
+    "directory": "skills/risk-rating"
+  },
+  "exports": {
+    ".": {
+      "types": "./scripts/index.d.mts",
+      "default": "./scripts/index.mjs"
+    }
+  },
+  "files": ["scripts"],
+  "engines": { "node": ">=22" },
+  "publishConfig": { "access": "public" }
+}

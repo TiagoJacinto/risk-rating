@@ -10,6 +10,7 @@ The single home of risk-rating logic. Skills import it; none restates or copies 
 | Module (`scripts/`) | Holds |
 | --- | --- |
 | `rubric.mjs` | `DANGER` (low, medium, high: the consequence of a subtle mistake) and `ONE_WAY` (whether a step can be undone) |
+| `scales.mjs` | The 0–10 scales: `RATING_WORDS`, `RATING_CUTOFFS`, `toRating`, `levelOf`, `DANGER_SCALE`, `COMPLEXITY_SCALE`, `DEFINEDNESS_LADDER`. Decision models are sent the scale texts word for word |
 | `worst-first.mjs` | `worstFirst(demands, relations)`: the worst demand sets the value, the others pull it down only by their relation, so one bad demand is never averaged away |
 | `conditions.mjs` | `match`, `describe`, `factsUsed`: rules as data that both decide and word themselves |
 

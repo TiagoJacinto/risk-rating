@@ -4,7 +4,7 @@ The skills in this repository rate risk for agents. All risk-rating logic lives 
 
 | Skill | What it is |
 | --- | --- |
-| [risk-rating](skills/risk-rating/SKILL.md) | **The shared core.** It holds the rubric (`DANGER` levels and `ONE_WAY`), `worstFirst` scoring, and rules as data (`match` / `describe`). It is the only copy of each. |
+| [risk-rating](skills/risk-rating/SKILL.md) | **The shared core.** It holds the rubric (`DANGER` levels and `ONE_WAY`), the 0–10 rating scales, `worstFirst` scoring, and rules as data (`match` / `describe`). It is the only copy of each. |
 | [pr-risk](skills/pr-risk/SKILL.md) | A pull request's merge risk, and whether an agent or a person may merge it. It is built on risk-rating. |
 
 choose-model also imports risk-rating, for its task need, its eligibility rules and the danger and one-way questions it sends to its decision models.
@@ -16,6 +16,10 @@ npx skills add TiagoJacinto/risk-rating -g --skill risk-rating --skill pr-risk
 ```
 
 A skill that imports risk-rating needs it installed in the same skills folder: risk-rating loads from `../../risk-rating/scripts/` relative to the importing file. Skills have no dependency mechanism, so each consumer imports `../../risk-rating/scripts/index.mjs` directly, as [pr-risk's assess.mjs](skills/pr-risk/src/assess.mjs) does. When risk-rating is missing, Node reports that path as not found: install it with the command above.
+
+## npm package
+
+`skills/risk-rating` is also the package [`@tiagojacinto/risk-rating`](skills/risk-rating/README.md): the rubric, the scales, `worstFirst` and the rules, with TypeScript types.
 
 ## Other uses
 
@@ -31,3 +35,7 @@ Change risk-rating here only. Then run this repository's tests (`npm test`) and 
 choose-model sends `DANGER` and `ONE_WAY` word for word to its decision models. If those texts change, re-run its decision-model evaluation.
 
 There are no dependencies. The tests run on Node 22 or later.
+
+## Licence
+
+[MIT](LICENSE)
