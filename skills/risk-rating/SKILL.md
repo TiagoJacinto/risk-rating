@@ -17,6 +17,6 @@ The single home of risk-rating logic. Skills import it; none restates or copies 
 
 **Import it from another skill** installed beside this one: from `<skill>/<dir>/x.mjs`, load `../../risk-rating/scripts/index.mjs`. Import it directly from each file that needs it, with no wrapper module, as choose-model and pr-risk do.
 
-**Change it here only**, in [TiagoJacinto/risk-skills](https://github.com/TiagoJacinto/risk-skills), then run every consumer's tests: choose-model sends `DANGER` and `ONE_WAY` word for word to its decision models.
+**Change it here only**, in [TiagoJacinto/risk-rating](https://github.com/TiagoJacinto/risk-rating), then run every consumer's tests: choose-model sends `DANGER` and `ONE_WAY` word for word to its decision models.
 
 Used by: choose-model (task need, eligibility rules, decision-model questions) and pr-risk (merge risk).

@@ -1,4 +1,4 @@
-// Tests for conditions.mjs. Run: node --test "skills/*/test/*.test.mjs" (from the risk-skills repository)
+// Tests for conditions.mjs. Run: node --test "skills/*/test/*.test.mjs" (from the risk-rating repository)
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { match, describe, factsUsed } from "../scripts/conditions.mjs";
