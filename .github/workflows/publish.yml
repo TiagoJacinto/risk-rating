@@ -1,4 +1,5 @@
 # Publishes skills/risk-rating as @tiagojacinto/risk-rating. Run it by hand from main; a dry run is the default.
+# npm trusts this workflow as the package's publisher, so no npm token is stored.
 # npm test checks the packed file list, so a file outside that list stops the release.
 name: Publish risk-rating
 
@@ -49,5 +50,3 @@ jobs:
       - if: ${{ !inputs.dry-run }}
         run: npm publish --access public --provenance
         working-directory: skills/risk-rating
-        env:
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
